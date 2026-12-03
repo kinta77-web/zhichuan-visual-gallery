@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>知川视觉图鉴</title>
-<meta name="description" content="一面卡片墙里的风格、动效、镜头与剪辑、界面与配色：812 项，悬停即播放，可切换白模只看运动骨架，每项附可复制给 AI 的中文提示词。">
+<meta name="description" content="一面卡片墙里的风格、动效、镜头与剪辑、界面与配色：809 项，悬停即播放，可切换白模只看运动骨架，每项附可复制给 AI 的中文提示词。">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700;900&family=IBM+Plex+Mono:wght@500;600&family=LXGW+WenKai+TC:wght@400;700&display=swap">
 <style>
 /* Layout: sticky filter bar over one card wall; a slide-over sheet shows one item large with its prompt. */
@@ -219,7 +219,7 @@ body:not(.playall) .card:not(.on) .frame * { animation-play-state: paused !impor
 </div></main>
 
 <footer class="gut"><div class="col">
-  「我的风格」与页面整理：MIT © 2026 知川。视觉风格、配色与动效卡改编自 <a href="https://github.com/Vincentwei1021/video-shotcraft" rel="noopener">video-shotcraft</a>（Apache-2.0）与 <a href="https://github.com/Win-Hao/knowledge-video" rel="noopener">knowledge-video</a>（MIT）；Motion Prompt 动效来自 <a href="https://github.com/showheyohtaki/motion-prompt" rel="noopener">showheyohtaki/motion-prompt</a>（MIT © Shohei Ohtaki），中文版 <a href="https://github.com/sadjjk/motion-prompt-zh" rel="noopener">sadjjk/motion-prompt-zh</a>。完整说明见「来源与许可.md」。
+  白模骨架与页面整理：MIT。视觉风格、配色与动效卡改编自 <a href="https://github.com/Vincentwei1021/video-shotcraft" rel="noopener">video-shotcraft</a>（Apache-2.0）与 <a href="https://github.com/Win-Hao/knowledge-video" rel="noopener">knowledge-video</a>（MIT）；Motion Prompt 动效来自 <a href="https://github.com/showheyohtaki/motion-prompt" rel="noopener">showheyohtaki/motion-prompt</a>（MIT © Shohei Ohtaki），中文版 <a href="https://github.com/sadjjk/motion-prompt-zh" rel="noopener">sadjjk/motion-prompt-zh</a>。完整说明见「来源与许可.md」。
 </div></footer>
 
 <div id="overlay"></div>
@@ -227,7 +227,7 @@ body:not(.playall) .card:not(.on) .frame * { animation-play-state: paused !impor
 
 <template id="tplFrame">
   <div class="cam">
-    <div class="fbar"><em>// 知川 AI 生涯</em><i></i><i class="now"></i><i></i><i></i><span class="tc">00:01:24</span></div>
+    <div class="fbar"><em>// CHAPTER 01</em><i></i><i class="now"></i><i></i><i></i><span class="tc">00:01:24</span></div>
     <div class="pip"><svg viewBox="0 0 100 136" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><circle cx="50" cy="52" r="22"/><path d="M8 136c0-30 18-48 42-48s42 18 42 48z"/></svg></div>
     <div class="panel">
       <span class="lab">STEP 01 · 封装母版</span><span class="no">No.024</span>
@@ -259,9 +259,6 @@ body:not(.playall) .card:not(.on) .frame * { animation-play-state: paused !impor
   /* ---------------- prompts ---------------- */
   const MINE_PROMPT = {
     W0: "【白模骨架 · 关键词同步】16:9，左侧人物小窗（约占画宽 22%），右侧内容面板。镜头全程缓推 1.00→1.05。0.4 秒面板从下方 4% 处上滑淡入（缓动 cubic-bezier(.2,.8,.2,1)）；念到第一个关键词时胶囊从 60% 放大弹出（回弹 cubic-bezier(.34,1.56,.64,1)，0.4 秒）；1 秒后箭头描线；第二个关键词胶囊弹出；圆环 0→100% 填充 1.2 秒；大数字从 130% 缩回并落下；最后 0.3 秒甩镜加运动模糊转场。画面静止不超过 1.5 秒。只用灰色块，不加任何颜色和质感。",
-    WA: "【风格 · 深色工作台】背景深墨蓝径向渐变 #0A0F1E→#13204A，叠约 7% 透明度的细网格。线框、描边、标签用克莱因蓝 #002FA7 / #7C9BFF；进度、重点词、关键数字用荧光黄 #FFD43B。人物小窗圆角，蓝色细描边加外发光；内容面板深色圆角，左上角标签「STEP 01 · 标题」，右上角等宽字体编号「No.024」。顶部章节进度条和时间码全程挂着。字体 Noto Sans SC 加粗，数字用 IBM Plex Mono。运动按白模骨架执行。",
-    WB: "【风格 · 纸面手绘】米色纸 #F6F1E7 加浅灰点阵；面板、人物小窗、胶囊都用 1.5–2px 黑色墨线 #1E1E1E 描边，右下方向带实心硬阴影。重点词和大数字用荧光笔 #FFD43B 从左往右划过（Motion Prompt #1-066）；需要强调时用橙红 #D9480F 手绘圈画（#1-183），手绘线条可轻微抖动（#2-018）。字体霞鹜文楷。运动按白模骨架执行。",
-    WC: "【风格 · 发布会极简】纯黑底 #000000，面板 #111113 大圆角，不用描边。文字 #F5F5F7，次要信息 #86868B。只有一个重点用蓝紫渐变 #2997FF→#7C5CFF，大数字用白到灰的渐变字，字距略收紧。元素少而大，留白多。字体 Noto Sans SC 中粗。运动按白模骨架执行，缓动更柔和、不加回弹。",
   };
   function promptFor(it, variant) {
     if (it.k === "mine") return MINE_PROMPT[it.id];
@@ -299,7 +296,7 @@ body:not(.playall) .card:not(.on) .frame * { animation-play-state: paused !impor
 
   /* ---------------- filters ---------------- */
   const TYPES = ["全部", "风格", "动效", "镜头与剪辑", "界面", "配色"];
-  const SOURCES = ["知川", "动画工作包", "Shotcraft", "Motion Prompt"];
+  const SOURCES = ["本库", "动画工作包", "Shotcraft", "Motion Prompt"];
   const S = { type: "全部", sub: "", src: "", q: "", shown: 60, wm: false, pa: false };
   function base() {
     const words = S.q.toLowerCase().split(/\s+/).map((w) => w.replace(/^#/, "")).filter(Boolean);
@@ -312,7 +309,7 @@ body:not(.playall) .card:not(.on) .frame * { animation-play-state: paused !impor
     const inType = b.filter((i) => S.type === "全部" || i.type === S.type);
     const subs = {}; inType.forEach((i) => { subs[i.sub] = (subs[i.sub] || 0) + 1; });
     const srcs = {}; inType.forEach((i) => { srcs[i.src] = (srcs[i.src] || 0) + 1; });
-    const subList = Object.entries(subs).filter(([k]) => k).sort((a, b) => (a[0] === "我的风格" ? -1 : b[0] === "我的风格" ? 1 : b[1] - a[1]));
+    const subList = Object.entries(subs).filter(([k]) => k).sort((a, b) => (a[0] === "运动骨架" ? -1 : b[0] === "运动骨架" ? 1 : b[1] - a[1]));
     $("#subs").innerHTML = SOURCES.filter((s) => srcs[s]).map((s) => `<button class="chip" type="button" data-src="${esc(s)}" aria-pressed="${S.src === s}">${esc(s)}<span class="c">${srcs[s]}</span></button>`).join("") +
       `<span class="sep"></span>` + subList.map(([k, n]) => `<button class="chip" type="button" data-sub="${esc(k)}" aria-pressed="${S.sub === k}">${esc(k)}<span class="c">${n}</span></button>`).join("");
   }
@@ -332,7 +329,7 @@ body:not(.playall) .card:not(.on) .frame * { animation-play-state: paused !impor
     return `<canvas width="${it.w}" height="${it.h}"></canvas>`;
   }
   function cardHTML(it, i) {
-    const badge = it.k === "mp" ? "#" + it.id : it.k === "mine" ? "我的" : it.k === "shot" && it.vars.length > 1 ? it.vars.length + " 个变体" : it.id;
+    const badge = it.k === "mp" ? "#" + it.id : it.k === "mine" ? "白模" : it.k === "shot" && it.vars.length > 1 ? it.vars.length + " 个变体" : it.id;
     const movable = it.k !== "palette";
     return `<button class="card" type="button" data-i="${i}"><div class="pv">${previewHTML(it)}<span class="badge">${esc(badge)}</span>${movable && it.k !== "style" ? '<span class="play" aria-hidden="true"></span>' : ""}</div>
       <div class="meta"><div class="mt">${esc(it.t)}</div><div class="ms">${esc(it.type)} · ${esc(it.sub)}${it.cat ? " / " + esc(it.cat) : ""} · ${esc(it.src)}</div><div class="md">${esc(it.d)}</div></div></button>`;
