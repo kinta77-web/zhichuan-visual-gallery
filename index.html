@@ -1,0 +1,445 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>知川视觉图鉴</title>
+<meta name="description" content="一面卡片墙里的风格、动效、镜头与剪辑、界面与配色：812 项，悬停即播放，可切换白模只看运动骨架，每项附可复制给 AI 的中文提示词。">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700;900&family=IBM+Plex+Mono:wght@500;600&family=LXGW+WenKai+TC:wght@400;700&display=swap">
+<style>
+/* Layout: sticky filter bar over one card wall; a slide-over sheet shows one item large with its prompt. */
+:root {
+  --bg: #F3F2EE; --surface: #FFFFFF; --sunken: #E9E7E1; --stage: #1B1D22; --ink: #1A1C21; --ink-2: #4C515E; --ink-3: #888D99; --line: #DEDBD3;
+  --accent: #002FA7; --accent-soft: #E6EBF8; --hl: #FFD43B; --scrim: rgba(20,22,28,.4);
+  --f-body: "Noto Sans SC", -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+  --f-mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+  --f-hand: "LXGW WenKai TC", "Kaiti SC", "STKaiti", serif;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg: #0F1115; --surface: #171A20; --sunken: #20242C; --stage: #0B0C10; --ink: #E8EAEE; --ink-2: #AFB4BF; --ink-3: #7B808C; --line: #2A2E37; --accent: #7C9BFF; --accent-soft: #1F2A48; --scrim: rgba(0,0,0,.6); color-scheme: dark; } }
+:root[data-theme="dark"] { --bg: #0F1115; --surface: #171A20; --sunken: #20242C; --stage: #0B0C10; --ink: #E8EAEE; --ink-2: #AFB4BF; --ink-3: #7B808C; --line: #2A2E37; --accent: #7C9BFF; --accent-soft: #1F2A48; --scrim: rgba(0,0,0,.6); color-scheme: dark; }
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html, body { background: var(--bg); color: var(--ink); }
+body { margin: 0; font-family: var(--f-body); font-size: 14px; line-height: 1.6; -webkit-font-smoothing: antialiased; }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 30; background: var(--bg); }
+a { color: var(--accent); }
+button, input, select { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 6px; }
+.gut { padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.col { max-width: 1320px; margin: 0 auto; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+
+header.hero { padding-block: 40px 18px; }
+.eyebrow { font-family: var(--f-mono); font-size: 12px; letter-spacing: .12em; color: var(--ink-3); }
+h1 { font-size: clamp(28px, 4.6vw, 44px); font-weight: 900; margin: 6px 0 8px; line-height: 1.2; text-wrap: balance; }
+h1 mark { background: linear-gradient(transparent 58%, var(--hl) 58%, var(--hl) 92%, transparent 92%); color: inherit; padding: 0 .08em; }
+.lede { max-width: 70ch; color: var(--ink-2); margin: 0; font-size: 15px; }
+
+.bar { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20; background: color-mix(in srgb, var(--bg) 92%, transparent); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+.bar .col { display: grid; gap: 10px; padding-block: 12px; }
+.r1 { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+.types { display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none; }
+.types::-webkit-scrollbar { display: none; }
+.types button { flex: none; border: 0; background: none; padding: 7px 13px; border-radius: 9px; color: var(--ink-2); cursor: pointer; white-space: nowrap; font-weight: 500; }
+.types button[aria-pressed="true"] { background: var(--ink); color: var(--bg); font-weight: 700; }
+.types .c { font-family: var(--f-mono); font-size: 11px; opacity: .65; margin-left: 4px; }
+.search { flex: 1 1 220px; min-width: 0; border: 1px solid var(--line); background: var(--surface); border-radius: 9px; padding: 7px 12px; }
+.switch { display: inline-flex; align-items: center; gap: 8px; border: 1px solid var(--line); background: var(--surface); border-radius: 9px; padding: 6px 12px; cursor: pointer; white-space: nowrap; }
+.switch i { width: 28px; height: 16px; border-radius: 8px; background: var(--sunken); position: relative; transition: background .15s; flex: none; }
+.switch i::after { content: ""; position: absolute; left: 2px; top: 2px; width: 12px; height: 12px; border-radius: 50%; background: var(--ink-3); transition: transform .15s, background .15s; }
+.switch[aria-pressed="true"] i { background: var(--accent); } .switch[aria-pressed="true"] i::after { transform: translateX(12px); background: #fff; }
+.r2 { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; align-items: center; }
+.r2::-webkit-scrollbar { display: none; }
+.chip { flex: none; border: 1px solid var(--line); background: var(--surface); border-radius: 999px; padding: 3px 11px; font-size: 13px; color: var(--ink-2); cursor: pointer; white-space: nowrap; }
+.chip[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); font-weight: 700; }
+.chip .c { font-family: var(--f-mono); font-size: 11px; opacity: .6; margin-left: 3px; }
+.r2 .sep { flex: none; width: 1px; height: 18px; background: var(--line); margin: 0 4px; }
+.count { font-size: 12px; color: var(--ink-3); white-space: nowrap; }
+
+main { padding-block: 20px 80px; }
+.wall { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 270px), 1fr)); gap: 14px; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; display: grid; grid-template-rows: auto 1fr; cursor: pointer; text-align: left; padding: 0; transition: transform .18s, box-shadow .18s, border-color .18s; min-width: 0; }
+.card:hover, .card.on { transform: translateY(-2px); box-shadow: 0 10px 28px rgba(0,0,0,.12); border-color: var(--ink-3); }
+.pv { position: relative; aspect-ratio: 16 / 10; background: var(--stage); overflow: hidden; display: grid; place-items: center; }
+.pv img, .pv video, .pv canvas { width: 100%; height: 100%; object-fit: contain; display: block; }
+.pv img { object-fit: cover; transition: transform 6s ease-out; }
+.card:hover .pv img, .card.on .pv img { transform: scale(1.08); }
+.pv .badge { position: absolute; left: 8px; top: 8px; font-family: var(--f-mono); font-size: 11px; background: rgba(0,0,0,.55); color: #fff; padding: 1px 7px; border-radius: 5px; }
+.pv .play { position: absolute; right: 8px; bottom: 8px; width: 26px; height: 26px; border-radius: 50%; background: rgba(0,0,0,.5); display: grid; place-items: center; opacity: .85; transition: opacity .15s; }
+.pv .play::after { content: ""; border-left: 8px solid #fff; border-top: 5px solid transparent; border-bottom: 5px solid transparent; margin-left: 2px; }
+.card:hover .pv .play, .card.on .pv .play, .playall .pv .play { opacity: 0; }
+.meta { padding: 10px 12px 12px; display: grid; gap: 3px; align-content: start; min-width: 0; }
+.mt { font-weight: 700; font-size: 14px; line-height: 1.4; overflow-wrap: anywhere; }
+.ms { font-size: 12px; color: var(--ink-3); }
+.md { font-size: 12.5px; color: var(--ink-2); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.sw { display: flex; height: 100%; width: 100%; }
+.sw span { flex: 1; transition: flex .5s cubic-bezier(.2,.8,.2,1); }
+.card:hover .sw span:nth-child(odd), .card.on .sw span:nth-child(odd) { flex: 1.8; }
+.more { display: block; margin: 24px auto 0; }
+.btn { border: 1px solid var(--line); background: var(--surface); border-radius: 9px; padding: 7px 14px; cursor: pointer; }
+.btn:hover { border-color: var(--ink-3); }
+.btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 700; }
+.empty { text-align: center; color: var(--ink-3); padding: 48px 0; }
+
+/* white model: strip color and texture, keep only motion */
+html.wm .pv img, html.wm .pv video, html.wm .pv canvas, html.wm .pv .frame, html.wm .pv .sw, html.wm .sheet .stage > * { filter: grayscale(1) contrast(.82) brightness(1.08); }
+
+/* ---------- sheet ---------- */
+.scrim { position: fixed; inset: 0; background: var(--scrim); z-index: 40; }
+.sheet { position: fixed; top: 0; right: 0; bottom: 0; width: min(720px, 100%); background: var(--surface); z-index: 50; display: grid; grid-template-rows: auto 1fr; box-shadow: -20px 0 60px rgba(0,0,0,.25);
+  padding-top: env(safe-area-inset-top, 0px); padding-right: env(safe-area-inset-right, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); }
+.sh-h { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; padding: 16px 20px 10px; border-bottom: 1px solid var(--line); }
+.sh-h h2 { margin: 0; font-size: 19px; font-weight: 900; line-height: 1.35; overflow-wrap: anywhere; }
+.sh-h .ms { margin-top: 2px; }
+.x { border: 0; background: var(--sunken); width: 34px; height: 34px; border-radius: 50%; font-size: 18px; cursor: pointer; flex: none; }
+.sh-b { overflow-y: auto; padding: 16px 20px 28px; display: grid; gap: 16px; align-content: start; }
+.stage { background: var(--stage); border-radius: 10px; overflow: hidden; aspect-ratio: 16 / 9; display: grid; place-items: center; }
+.stage img, .stage video, .stage canvas { width: 100%; height: 100%; object-fit: contain; display: block; }
+.fields { display: grid; gap: 8px; margin: 0; }
+.fields div { display: grid; grid-template-columns: 76px 1fr; gap: 10px; font-size: 13.5px; }
+.fields dt { color: var(--ink-3); } .fields dd { margin: 0; color: var(--ink-2); overflow-wrap: anywhere; }
+.prompt { background: var(--sunken); border-radius: 10px; padding: 12px 14px; font-size: 13px; color: var(--ink-2); white-space: pre-wrap; max-height: 260px; overflow: auto; margin: 0; font-family: var(--f-body); }
+.row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.swl { display: flex; gap: 6px; flex-wrap: wrap; }
+.swl span { display: inline-flex; align-items: center; gap: 6px; font-family: var(--f-mono); font-size: 12px; color: var(--ink-2); }
+.swl i { width: 22px; height: 22px; border-radius: 6px; border: 1px solid var(--line); }
+footer { border-top: 1px solid var(--line); padding-block: 24px 40px; color: var(--ink-3); font-size: 13px; }
+.toast { position: fixed; left: 50%; bottom: calc(24px + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%); background: var(--ink); color: var(--bg); padding: 8px 16px; border-radius: 999px; font-size: 13px; z-index: 60; }
+@media (prefers-reduced-motion: no-preference) { .sheet { animation: sl .22s ease-out; } @keyframes sl { from { transform: translateX(30px); opacity: .5; } } }
+
+/* ---------- "my style" live frames: one shared 8 s skeleton, four skins ---------- */
+.frame { container-type: inline-size; position: relative; width: 100%; aspect-ratio: 16 / 9; overflow: hidden; }
+.frame * { animation-delay: -5.4s !important; }
+body:not(.playall) .card:not(.on) .frame * { animation-play-state: paused !important; }
+.playall .card .frame * { animation-play-state: running !important; }
+.cam { position: absolute; inset: 0; animation: cam 8s linear infinite; transform-origin: 60% 50%; }
+@keyframes cam { 0% { transform: scale(1); filter: blur(0); } 94% { transform: scale(1.05); filter: blur(0); } 97% { transform: scale(1.08) translateX(-4%); filter: blur(6px); opacity: .6; } 100% { transform: scale(1); filter: blur(0); opacity: 1; } }
+.fbar { position: absolute; left: 3cqw; right: 3cqw; top: 2.4cqw; height: 2.6cqw; display: flex; gap: .6cqw; align-items: center; font-size: 1.25cqw; }
+.fbar i { flex: 1; height: .45cqw; border-radius: .3cqw; position: relative; overflow: hidden; }
+.fbar i.now::after { content: ""; position: absolute; inset: 0 auto 0 0; width: 0; animation: prog 8s linear infinite; }
+@keyframes prog { to { width: 100%; } }
+.fbar .tc { font-family: var(--f-mono); margin-left: 1cqw; } .fbar em { font-style: normal; margin-right: .6cqw; }
+.pip { position: absolute; left: 3cqw; top: 12cqw; width: 22cqw; height: 30cqw; border-radius: 1.6cqw; overflow: hidden; }
+.pip svg { width: 100%; height: 100%; display: block; }
+.panel { position: absolute; left: 28cqw; right: 3cqw; top: 9cqw; bottom: 11cqw; border-radius: 1.8cqw; animation: panelIn 8s cubic-bezier(.2,.8,.2,1) infinite; }
+@keyframes panelIn { 0%, 4% { opacity: 0; transform: translateY(4cqw); } 12%, 100% { opacity: 1; transform: none; } }
+.lab { position: absolute; left: 2.2cqw; top: 1.8cqw; font-size: 1.3cqw; letter-spacing: .08em; }
+.no { position: absolute; right: 2.2cqw; top: 1.8cqw; font-family: var(--f-mono); font-size: 1.3cqw; }
+.pill { position: absolute; top: 12cqw; font-size: 2.3cqw; font-weight: 800; padding: .7cqw 1.8cqw; border-radius: 99cqw; white-space: nowrap; opacity: 0; }
+.pill.a { left: 5cqw; animation: pop1 8s cubic-bezier(.34,1.56,.64,1) infinite; }
+.pill.b { left: 30cqw; animation: pop2 8s cubic-bezier(.34,1.56,.64,1) infinite; }
+@keyframes pop1 { 0%, 15% { opacity: 0; transform: scale(.6); } 20%, 100% { opacity: 1; transform: scale(1); } }
+@keyframes pop2 { 0%, 37.5% { opacity: 0; transform: scale(.6); } 42%, 100% { opacity: 1; transform: scale(1); } }
+.arrow { position: absolute; left: 19cqw; top: 13.2cqw; width: 10cqw; height: 3cqw; overflow: visible; }
+.arrow path { stroke-dasharray: 60; stroke-dashoffset: 60; animation: draw 8s ease-out infinite; fill: none; }
+@keyframes draw { 0%, 27% { stroke-dashoffset: 60; } 35%, 100% { stroke-dashoffset: 0; } }
+.ring { position: absolute; right: 6cqw; top: 9cqw; width: 12cqw; height: 12cqw; }
+.ring circle.p { stroke-dasharray: 100; stroke-dashoffset: 100; animation: fill 8s cubic-bezier(.4,0,.2,1) infinite; }
+@keyframes fill { 0%, 47% { stroke-dashoffset: 100; } 62%, 100% { stroke-dashoffset: 0; } }
+.big { position: absolute; left: 5cqw; bottom: 3.6cqw; font-size: 7cqw; font-weight: 900; line-height: 1; opacity: 0; animation: land 8s cubic-bezier(.2,.9,.3,1.2) infinite; }
+@keyframes land { 0%, 65% { opacity: 0; transform: translateY(3cqw) scale(1.3); } 72%, 100% { opacity: 1; transform: none; } }
+.big small { font-size: 2cqw; font-weight: 500; margin-left: 1cqw; }
+.sub { position: absolute; left: 0; right: 0; bottom: 3.4cqw; text-align: center; font-size: 2.4cqw; font-weight: 700; height: 3.4cqw; }
+.sub span { position: absolute; left: 0; right: 0; opacity: 0; }
+.sub span:nth-child(1) { animation: s1 8s steps(1) infinite; } .sub span:nth-child(2) { animation: s2 8s steps(1) infinite; }
+.sub span:nth-child(3) { animation: s3 8s steps(1) infinite; } .sub span:nth-child(4) { animation: s4 8s steps(1) infinite; }
+@keyframes s1 { 0% { opacity: 1; } 25% { opacity: 0; } }
+@keyframes s2 { 0% { opacity: 0; } 25% { opacity: 1; } 47% { opacity: 0; } }
+@keyframes s3 { 0% { opacity: 0; } 47% { opacity: 1; } 65% { opacity: 0; } }
+@keyframes s4 { 0% { opacity: 0; } 65% { opacity: 1; } }
+.sheet .frame * { animation-play-state: running !important; animation-delay: 0s !important; }
+.sk0 { background: #E9EAEC; color: #6B6F76; }
+.sk0 .fbar i { background: #CFD1D5; } .sk0 .fbar i.now::after { background: #8B8F96; }
+.sk0 .pip { background: #D6D8DB; } .sk0 .pip svg * { fill: #BFC2C7; }
+.sk0 .panel { background: #F5F5F6; border: .2cqw dashed #B9BCC2; }
+.sk0 .pill { background: #D6D8DB; color: #6B6F76; }
+.sk0 .arrow path { stroke: #8B8F96; stroke-width: 2; }
+.sk0 .ring circle.t { stroke: #D6D8DB; } .sk0 .ring circle.p { stroke: #8B8F96; }
+.sk0 .big { color: #8B8F96; } .sk0 .sub { color: #6B6F76; }
+.skA { background: radial-gradient(120cqw 70cqw at 70% 30%, #13204A 0%, #0A0F1E 60%); color: #DCE3F5; }
+.skA::before { content: ""; position: absolute; inset: 0; background-image: linear-gradient(rgba(124,155,255,.07) 1px, transparent 1px), linear-gradient(90deg, rgba(124,155,255,.07) 1px, transparent 1px); background-size: 3cqw 3cqw; }
+.skA .fbar i { background: rgba(124,155,255,.2); } .skA .fbar i.now::after { background: #FFD43B; } .skA .fbar .tc, .skA .fbar em { color: #7C9BFF; }
+.skA .pip { border: .18cqw solid #3D5FD8; box-shadow: 0 0 2cqw rgba(61,95,216,.45); background: #1A2546; } .skA .pip svg * { fill: #2C3B6B; }
+.skA .panel { background: linear-gradient(180deg, rgba(23,34,70,.92), rgba(12,18,40,.95)); border: .14cqw solid rgba(124,155,255,.45); box-shadow: 0 0 3cqw rgba(0,47,167,.35); }
+.skA .lab { color: #7C9BFF; } .skA .no { color: #FFD43B; }
+.skA .pill { background: #0E1733; border: .16cqw solid #7C9BFF; color: #E6ECFF; }
+.skA .pill.b { background: #FFD43B; border-color: #FFD43B; color: #10162A; }
+.skA .arrow path { stroke: #7C9BFF; stroke-width: 2.4; }
+.skA .ring circle.t { stroke: rgba(124,155,255,.18); } .skA .ring circle.p { stroke: #FFD43B; filter: drop-shadow(0 0 4px #FFD43B); }
+.skA .big { color: #FFFFFF; } .skA .big small { color: #7C9BFF; } .skA .sub { color: #FFFFFF; text-shadow: 0 .2cqw .6cqw rgba(0,0,0,.6); }
+.skB { background: #F6F1E7; color: #1E1E1E; font-family: var(--f-hand); }
+.skB::before { content: ""; position: absolute; inset: 0; background-image: radial-gradient(#D6CDBE 1px, transparent 1.2px); background-size: 2.4cqw 2.4cqw; }
+.skB .fbar i { background: #E3DACB; } .skB .fbar i.now::after { background: #1E1E1E; } .skB .fbar .tc { color: #8A7F6E; }
+.skB .pip { border: .3cqw solid #1E1E1E; box-shadow: .6cqw .6cqw 0 #1E1E1E; background: #EDE5D6; border-radius: 1cqw; } .skB .pip svg * { fill: #CFC4B1; }
+.skB .panel { background: #FFFFFF; border: .3cqw solid #1E1E1E; border-radius: 1.2cqw; box-shadow: .7cqw .7cqw 0 rgba(30,30,30,.85); }
+.skB .lab { color: #8A7F6E; } .skB .no { color: #D9480F; }
+.skB .pill { background: #FFFFFF; border: .26cqw solid #1E1E1E; color: #1E1E1E; border-radius: 1cqw; font-weight: 700; }
+.skB .pill.b { background: linear-gradient(transparent 45%, #FFD43B 45%, #FFD43B 88%, transparent 88%), #FFFFFF; }
+.skB .arrow path { stroke: #1E1E1E; stroke-width: 2.6; stroke-linecap: round; }
+.skB .ring circle.t { stroke: #EDE5D6; } .skB .ring circle.p { stroke: #D9480F; stroke-linecap: round; }
+.skB .big { color: #1E1E1E; background: linear-gradient(transparent 55%, #FFD43B 55%, #FFD43B 90%, transparent 90%); padding: 0 1cqw; } .skB .big small { color: #8A7F6E; }
+.skB .sub { color: #1E1E1E; }
+.skC { background: #000000; color: #F5F5F7; }
+.skC .fbar i { background: #2A2A2D; } .skC .fbar i.now::after { background: #F5F5F7; } .skC .fbar .tc, .skC .fbar em { color: #86868B; }
+.skC .pip { background: #1C1C1E; border-radius: 2.4cqw; } .skC .pip svg * { fill: #2C2C2E; }
+.skC .panel { background: #111113; border-radius: 2.4cqw; }
+.skC .lab, .skC .no { color: #86868B; }
+.skC .pill { background: #1C1C1E; color: #F5F5F7; font-weight: 600; }
+.skC .pill.b { background: linear-gradient(90deg, #2997FF, #7C5CFF); color: #FFFFFF; }
+.skC .arrow path { stroke: #86868B; stroke-width: 2; }
+.skC .ring circle.t { stroke: #2A2A2D; } .skC .ring circle.p { stroke: #6E7BFF; }
+.skC .big { background: linear-gradient(90deg, #FFFFFF, #A1A1A6); -webkit-background-clip: text; background-clip: text; color: transparent; letter-spacing: -.02em; } .skC .big small { -webkit-text-fill-color: #86868B; }
+.skC .sub { color: #F5F5F7; font-weight: 500; }
+@media (prefers-reduced-motion: reduce) { .frame * { animation: none !important; } .pill, .big, .sub span:nth-child(4) { opacity: 1 !important; } .arrow path, .ring circle.p { stroke-dashoffset: 0 !important; } .pv img { transition: none; } }
+</style>
+</head>
+<body>
+<header class="hero gut"><div class="col">
+  <div class="eyebrow">ZHICHUAN · VISUAL REFERENCE · 中文本地版</div>
+  <h1>先定<mark>运动骨架</mark>，再换风格皮肤</h1>
+  <p class="lede">风格、动效、镜头与剪辑、界面、配色都在同一面墙里。鼠标停在卡片上就会播放，打开「白模」只看运动不看颜色。点开任意一张，复制提示词交给 AI。</p>
+</div></header>
+
+<div class="bar gut"><div class="col">
+  <div class="r1">
+    <div class="types" id="types" role="group" aria-label="类型"></div>
+    <label class="sr" for="q">搜索</label>
+    <input class="search" id="q" type="search" placeholder="搜索：荧光笔、推镜、转场、手绘、数据、开场…">
+    <button class="switch" type="button" id="wm" aria-pressed="false" title="去掉颜色和质感，只看运动骨架"><i></i>白模</button>
+    <button class="switch" type="button" id="pa" aria-pressed="false" title="让屏幕上的卡片一起播放"><i></i>全部播放</button>
+  </div>
+  <div class="r2" id="subs"></div>
+</div></div>
+
+<main class="gut"><div class="col">
+  <div class="row" style="justify-content:space-between;margin-bottom:12px"><span class="count" id="count"></span></div>
+  <div class="wall" id="wall"></div>
+  <div class="empty" id="empty" hidden>没有找到。换个词试试，比如「划线」「推」「弹」「纸」。</div>
+  <button class="btn more" type="button" id="more" hidden>再显示 60 项</button>
+</div></main>
+
+<footer class="gut"><div class="col">
+  「我的风格」与页面整理：MIT © 2026 知川。视觉风格、配色与动效卡改编自 <a href="https://github.com/Vincentwei1021/video-shotcraft" rel="noopener">video-shotcraft</a>（Apache-2.0）与 <a href="https://github.com/Win-Hao/knowledge-video" rel="noopener">knowledge-video</a>（MIT）；Motion Prompt 动效来自 <a href="https://github.com/showheyohtaki/motion-prompt" rel="noopener">showheyohtaki/motion-prompt</a>（MIT © Shohei Ohtaki），中文版 <a href="https://github.com/sadjjk/motion-prompt-zh" rel="noopener">sadjjk/motion-prompt-zh</a>。完整说明见「来源与许可.md」。
+</div></footer>
+
+<div id="overlay"></div>
+<div class="toast" id="toast" hidden></div>
+
+<template id="tplFrame">
+  <div class="cam">
+    <div class="fbar"><em>// 知川 AI 生涯</em><i></i><i class="now"></i><i></i><i></i><span class="tc">00:01:24</span></div>
+    <div class="pip"><svg viewBox="0 0 100 136" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><circle cx="50" cy="52" r="22"/><path d="M8 136c0-30 18-48 42-48s42 18 42 48z"/></svg></div>
+    <div class="panel">
+      <span class="lab">STEP 01 · 封装母版</span><span class="no">No.024</span>
+      <span class="pill a">公司模板</span>
+      <svg class="arrow" viewBox="0 0 60 18" aria-hidden="true"><path d="M2 9 H52 M44 2 L54 9 L44 16"/></svg>
+      <span class="pill b">专属 Skill</span>
+      <svg class="ring" viewBox="0 0 40 40" aria-hidden="true"><circle class="t" cx="20" cy="20" r="15.9" fill="none" stroke-width="3.2"/><circle class="p" cx="20" cy="20" r="15.9" fill="none" stroke-width="3.2" pathLength="100" transform="rotate(-90 20 20)"/></svg>
+      <span class="big">3 步<small>复刻公司模板</small></span>
+    </div>
+    <div class="sub"><span>第一步，先把公司模板</span><span>封装成一个专属 Skill</span><span>以后每次生成都直接继承</span><span>整个流程只要三步</span></div>
+  </div>
+</template>
+
+<script src="data/mp-runtime.js"></script>
+<script src="data/items.js"></script>
+<script>
+(() => {
+  "use strict";
+  const $ = (s, el = document) => el.querySelector(s);
+  const esc = (v) => String(v ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const ITEMS = window.ZC_ITEMS || [];
+  const MP = window.MotionPrompt;
+  let tt; const toast = (m) => { const t = $("#toast"); t.textContent = m; t.hidden = false; clearTimeout(tt); tt = setTimeout(() => (t.hidden = true), 1800); };
+  async function copy(text) {
+    try { await navigator.clipboard.writeText(text); toast("已复制提示词"); }
+    catch (e) { const ta = document.createElement("textarea"); ta.value = text; document.body.appendChild(ta); ta.select(); try { document.execCommand("copy"); toast("已复制提示词"); } catch (er) { toast("复制失败，请手动选中文字"); } ta.remove(); }
+  }
+
+  /* ---------------- prompts ---------------- */
+  const MINE_PROMPT = {
+    W0: "【白模骨架 · 关键词同步】16:9，左侧人物小窗（约占画宽 22%），右侧内容面板。镜头全程缓推 1.00→1.05。0.4 秒面板从下方 4% 处上滑淡入（缓动 cubic-bezier(.2,.8,.2,1)）；念到第一个关键词时胶囊从 60% 放大弹出（回弹 cubic-bezier(.34,1.56,.64,1)，0.4 秒）；1 秒后箭头描线；第二个关键词胶囊弹出；圆环 0→100% 填充 1.2 秒；大数字从 130% 缩回并落下；最后 0.3 秒甩镜加运动模糊转场。画面静止不超过 1.5 秒。只用灰色块，不加任何颜色和质感。",
+    WA: "【风格 · 深色工作台】背景深墨蓝径向渐变 #0A0F1E→#13204A，叠约 7% 透明度的细网格。线框、描边、标签用克莱因蓝 #002FA7 / #7C9BFF；进度、重点词、关键数字用荧光黄 #FFD43B。人物小窗圆角，蓝色细描边加外发光；内容面板深色圆角，左上角标签「STEP 01 · 标题」，右上角等宽字体编号「No.024」。顶部章节进度条和时间码全程挂着。字体 Noto Sans SC 加粗，数字用 IBM Plex Mono。运动按白模骨架执行。",
+    WB: "【风格 · 纸面手绘】米色纸 #F6F1E7 加浅灰点阵；面板、人物小窗、胶囊都用 1.5–2px 黑色墨线 #1E1E1E 描边，右下方向带实心硬阴影。重点词和大数字用荧光笔 #FFD43B 从左往右划过（Motion Prompt #1-066）；需要强调时用橙红 #D9480F 手绘圈画（#1-183），手绘线条可轻微抖动（#2-018）。字体霞鹜文楷。运动按白模骨架执行。",
+    WC: "【风格 · 发布会极简】纯黑底 #000000，面板 #111113 大圆角，不用描边。文字 #F5F5F7，次要信息 #86868B。只有一个重点用蓝紫渐变 #2997FF→#7C5CFF，大数字用白到灰的渐变字，字距略收紧。元素少而大，留白多。字体 Noto Sans SC 中粗。运动按白模骨架执行，缓动更柔和、不加回弹。",
+  };
+  function promptFor(it, variant) {
+    if (it.k === "mine") return MINE_PROMPT[it.id];
+    if (it.k === "style") return `【视觉风格 · ${it.t}】适合：${it.d}\n画面：${it.design}\n动效建议：${it.motion}\n避免：${it.avoid}\n配色：${(it.colors || []).join(" ")}`;
+    if (it.k === "palette") return `【配色 · ${it.t}】${it.d}。按这组配色给画面上色：页面底色、卡片面、正文、次要文字、强调色分别取用，强调色只用在关键数字和重点词上。色值：${(it.colors || []).join(" ")}`;
+    if (it.k === "shot") { const v = variant || it.vars[0]; return `【动效 · ${it.t}${v && v.label !== it.id ? " / " + v.label : ""}】${v && v.d ? v.d : it.d}\n用途：${it.use}\n时长：${it.dur}\n能量：${it.energy}\n设计意图：${it.why}\n保留这个动作的时间、顺序和运动方式，配色和质感按我当前选定的风格。`; }
+    return `用 Motion Prompt #${it.id}「${it.t}」（${it.en}）的运动骨架：${it.d}\n保留原来的时间、缓动、位移和顺序，配色和质感按我当前选定的风格。`;
+  }
+
+  /* ---------------- Motion Prompt canvas runtime ---------------- */
+  const packState = {};
+  function needPack(pack) {
+    if (packState[pack]) return packState[pack];
+    packState[pack] = new Promise((res) => {
+      const s = document.createElement("script");
+      s.src = "packs/" + pack + "/pack.js";
+      s.onload = () => {
+        const reg = MP && MP.packs[pack];
+        if (reg && reg.fonts && reg.fonts.length) MP.loadFonts(reg, new URL("packs/" + pack + "/", document.baseURI)).catch(() => {}).then(() => res(reg));
+        else res(reg || null);
+      };
+      s.onerror = () => res(null);
+      document.head.appendChild(s);
+    });
+    return packState[pack];
+  }
+  function paint(ctx, it, u) {
+    const reg = MP && MP.packs[it.pack]; const cell = reg && reg.cells[+it.no - 1];
+    if (!cell) return false;
+    ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 1; ctx.filter = "none"; ctx.globalCompositeOperation = "source-over";
+    ctx.clearRect(0, 0, it.w, it.h); ctx.save();
+    try { cell(ctx, it.w, it.h, u); } catch (e) { ctx.restore(); return false; }
+    ctx.restore(); return true;
+  }
+
+  /* ---------------- filters ---------------- */
+  const TYPES = ["全部", "风格", "动效", "镜头与剪辑", "界面", "配色"];
+  const SOURCES = ["知川", "动画工作包", "Shotcraft", "Motion Prompt"];
+  const S = { type: "全部", sub: "", src: "", q: "", shown: 60, wm: false, pa: false };
+  function base() {
+    const words = S.q.toLowerCase().split(/\s+/).filter(Boolean);
+    return ITEMS.filter((it) => words.every((w) => (it.id + " " + it.t + " " + (it.en || "") + " " + it.sub + " " + (it.cat || "") + " " + it.d + " " + (it.m || "") + " " + (it.use || "") + " " + it.src).toLowerCase().includes(w)));
+  }
+  function list() { return base().filter((it) => (S.type === "全部" || it.type === S.type) && (!S.sub || it.sub === S.sub) && (!S.src || it.src === S.src)); }
+  function renderBar() {
+    const b = base();
+    $("#types").innerHTML = TYPES.map((t) => `<button type="button" data-type="${t}" aria-pressed="${S.type === t}">${t}<span class="c">${t === "全部" ? b.length : b.filter((i) => i.type === t).length}</span></button>`).join("");
+    const inType = b.filter((i) => S.type === "全部" || i.type === S.type);
+    const subs = {}; inType.forEach((i) => { subs[i.sub] = (subs[i.sub] || 0) + 1; });
+    const srcs = {}; inType.forEach((i) => { srcs[i.src] = (srcs[i.src] || 0) + 1; });
+    const subList = Object.entries(subs).filter(([k]) => k).sort((a, b) => (a[0] === "我的风格" ? -1 : b[0] === "我的风格" ? 1 : b[1] - a[1]));
+    $("#subs").innerHTML = SOURCES.filter((s) => srcs[s]).map((s) => `<button class="chip" type="button" data-src="${esc(s)}" aria-pressed="${S.src === s}">${esc(s)}<span class="c">${srcs[s]}</span></button>`).join("") +
+      `<span class="sep"></span>` + subList.map(([k, n]) => `<button class="chip" type="button" data-sub="${esc(k)}" aria-pressed="${S.sub === k}">${esc(k)}<span class="c">${n}</span></button>`).join("");
+  }
+
+  /* ---------------- cards ---------------- */
+  const live = new Map(); // card element -> {it, canvas, ctx, video, visible, on}
+  const io = new IntersectionObserver((ents) => ents.forEach((en) => {
+    const st = live.get(en.target); if (!st) return; st.visible = en.isIntersecting;
+    if (en.isIntersecting) prime(st);
+    syncPlay(st);
+  }), { rootMargin: "200px" });
+  function previewHTML(it) {
+    if (it.k === "mine") return `<div class="frame ${it.skin}" data-frame></div>`;
+    if (it.k === "style") return `<img src="${esc(it.img)}" alt="" loading="lazy">`;
+    if (it.k === "palette") return `<div class="sw">${it.colors.map((c) => `<span style="background:${esc(c)}"></span>`).join("")}</div>`;
+    if (it.k === "shot") return `<video muted loop playsinline preload="none" data-src="${esc(it.vars[0].v)}"></video>`;
+    return `<canvas width="${it.w}" height="${it.h}"></canvas>`;
+  }
+  function cardHTML(it, i) {
+    const badge = it.k === "mp" ? "#" + it.id : it.k === "mine" ? "我的" : it.k === "shot" && it.vars.length > 1 ? it.vars.length + " 个变体" : it.id;
+    const movable = it.k !== "palette";
+    return `<button class="card" type="button" data-i="${i}"><div class="pv">${previewHTML(it)}<span class="badge">${esc(badge)}</span>${movable && it.k !== "style" ? '<span class="play" aria-hidden="true"></span>' : ""}</div>
+      <div class="meta"><div class="mt">${esc(it.t)}</div><div class="ms">${esc(it.type)} · ${esc(it.sub)}${it.cat ? " / " + esc(it.cat) : ""} · ${esc(it.src)}</div><div class="md">${esc(it.d)}</div></div></button>`;
+  }
+  let current = [];
+  function renderWall(reset) {
+    if (reset) { S.shown = 60; live.forEach((st, el) => io.unobserve(el)); live.clear(); }
+    current = list();
+    $("#count").textContent = `${current.length} 项${S.wm ? " · 白模" : ""}`;
+    $("#empty").hidden = current.length > 0;
+    $("#wall").innerHTML = current.slice(0, S.shown).map((it, i) => cardHTML(it, i)).join("");
+    $("#more").hidden = current.length <= S.shown;
+    const tpl = $("#tplFrame");
+    document.querySelectorAll("#wall .card").forEach((el) => {
+      const it = current[+el.dataset.i];
+      const f = el.querySelector("[data-frame]"); if (f) f.appendChild(tpl.content.cloneNode(true));
+      const st = { it, el, canvas: el.querySelector("canvas"), video: el.querySelector("video"), visible: false, on: false, primed: false };
+      if (st.canvas) st.ctx = st.canvas.getContext("2d");
+      live.set(el, st); io.observe(el);
+    });
+  }
+  function prime(st) {
+    if (st.primed) return; st.primed = true;
+    if (st.video) { st.video.src = st.video.dataset.src + "#t=0.8"; st.video.preload = "metadata"; }
+    if (st.canvas) needPack(st.it.pack).then(() => { st.ready = paint(st.ctx, st.it, st.it.cy * 0.4); if (!st.ready) st.el.querySelector(".pv").insertAdjacentHTML("beforeend", '<span class="badge" style="left:auto;right:8px">预览加载失败</span>'); });
+  }
+  function playing(st) { return st.visible && (st.on || S.pa); }
+  function syncPlay(st) {
+    if (st.video) { if (playing(st)) { prime(st); const p = st.video.play(); if (p) p.catch(() => {}); } else if (!st.video.paused) st.video.pause(); }
+  }
+  let clock = 0, last = 0;
+  function loop(now) {
+    requestAnimationFrame(loop);
+    const dt = last ? Math.min((now - last) / 1000, .1) : 0; last = now; clock += dt;
+    let budget = performance.now();
+    live.forEach((st) => {
+      if (!st.canvas || !st.ready || !playing(st)) return;
+      if (performance.now() - budget > 12) return;
+      st.u = ((st.u ?? st.it.cy * 0.4) + dt) % st.it.cy;
+      paint(st.ctx, st.it, st.u);
+    });
+    if (sheet && sheet.ctx && sheet.ready) { sheet.u = (sheet.u + dt) % sheet.it.cy; paint(sheet.ctx, sheet.it, sheet.u); }
+  }
+  requestAnimationFrame(loop);
+  const wall = $("#wall");
+  wall.addEventListener("pointerover", (e) => { const c = e.target.closest(".card"); if (!c) return; const st = live.get(c); if (!st || st.on) return; st.on = true; c.classList.add("on"); syncPlay(st); });
+  wall.addEventListener("pointerout", (e) => { const c = e.target.closest(".card"); if (!c || c.contains(e.relatedTarget)) return; const st = live.get(c); if (!st) return; st.on = false; c.classList.remove("on"); syncPlay(st); });
+  wall.addEventListener("focusin", (e) => { const c = e.target.closest(".card"); const st = c && live.get(c); if (st) { st.on = true; c.classList.add("on"); syncPlay(st); } });
+  wall.addEventListener("focusout", (e) => { const c = e.target.closest(".card"); const st = c && live.get(c); if (st) { st.on = false; c.classList.remove("on"); syncPlay(st); } });
+  wall.addEventListener("click", (e) => { const c = e.target.closest(".card"); if (c) openSheet(current[+c.dataset.i]); });
+
+  /* ---------------- sheet ---------------- */
+  let sheet = null;
+  async function openSheet(it) {
+    let stage = "";
+    if (it.k === "mine") stage = `<div class="frame ${it.skin}" data-frame></div>`;
+    else if (it.k === "style") stage = `<img src="${esc(it.img)}" alt="${esc(it.t)}">`;
+    else if (it.k === "palette") stage = `<div class="sw">${it.colors.map((c) => `<span style="background:${esc(c)}"></span>`).join("")}</div>`;
+    else if (it.k === "shot") stage = `<video muted loop playsinline autoplay controls src="${esc(it.vars[0].v)}"></video>`;
+    else stage = `<canvas width="${it.w}" height="${it.h}"></canvas>`;
+    const F = (k, v) => v ? `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>` : "";
+    let fields = "";
+    if (it.k === "mine") fields = F("说明", it.d) + F("骨架", "0.0 缓推 · 0.4 面板入场 · 1.2 胶囊弹出 · 2.2 箭头描线 · 3.0 第二胶囊 · 3.8 圆环填充 · 5.2 大数字落下 · 7.6 甩镜转场");
+    if (it.k === "style") fields = F("适合", it.d) + F("画面", it.design) + F("动效建议", it.motion) + F("避免", it.avoid);
+    if (it.k === "palette") fields = F("用法", it.d);
+    if (it.k === "shot") fields = F("说明", it.d) + F("用途", it.use) + F("时长", it.dur) + F("能量", it.energy) + F("设计意图", it.why);
+    if (it.k === "mp") fields = F("英文名", it.en) + F("一句话", it.m) + F("动画表现", it.d) + F("分类", it.sub + (it.cat ? " / " + it.cat : ""));
+    const variants = it.k === "shot" && it.vars.length > 1 ? `<label class="row" style="font-size:13px;color:var(--ink-3)">变体 <select id="var">${it.vars.map((v, i) => `<option value="${i}">${esc(v.label)}</option>`).join("")}</select></label>` : "";
+    const colors = it.colors ? `<div class="swl">${it.colors.map((c) => `<span><i style="background:${esc(c)}"></i>${esc(c)}</span>`).join("")}</div>` : "";
+    const link = it.k === "mp" ? `<a href="https://motion.sadjjk.cn/?lang=zh-Hans#${esc(it.id)}" target="_blank" rel="noopener">在原站查看代码与规格 ↗</a>` : it.k === "shot" ? `<a href="https://vincentwei1021.github.io/video-shotcraft/library.html" target="_blank" rel="noopener">Shotcraft 原站 ↗</a>` : "";
+    $("#overlay").innerHTML = `<div class="scrim" id="scrim"></div><aside class="sheet" role="dialog" aria-modal="true" aria-label="${esc(it.t)}">
+      <div class="sh-h"><div><h2>${esc(it.t)}</h2><div class="ms">${esc(it.type)} · ${esc(it.sub)} · ${esc(it.src)} · ${esc(it.k === "mp" ? "#" + it.id : it.id)}</div></div><button class="x" type="button" id="close" aria-label="关闭">×</button></div>
+      <div class="sh-b"><div class="stage">${stage}</div>${variants}${colors}<dl class="fields">${fields}</dl>
+        <div class="row" style="justify-content:space-between"><strong>提示词</strong><button class="btn primary" type="button" id="cp">复制提示词</button></div>
+        <pre class="prompt" id="pr">${esc(promptFor(it))}</pre><div>${link}</div></div></aside>`;
+    const f = $("#overlay [data-frame]"); if (f) f.appendChild($("#tplFrame").content.cloneNode(true));
+    sheet = { it, u: 0 };
+    const cv = $("#overlay canvas");
+    if (cv) { sheet.ctx = cv.getContext("2d"); needPack(it.pack).then(() => { if (sheet && sheet.it === it) sheet.ready = true; }); }
+    if (it.k === "mp") loadPrompts().then((P) => { const t = P && P[it.id]; if (t && sheet && sheet.it === it) $("#pr").textContent = t + "\n\n配色和质感按我当前选定的风格。"; });
+    const vs = $("#var"); if (vs) vs.addEventListener("change", () => { const v = it.vars[+vs.value]; const vid = $("#overlay video"); vid.src = v.v; vid.play().catch(() => {}); $("#pr").textContent = promptFor(it, v); });
+    $("#cp").addEventListener("click", () => copy($("#pr").textContent));
+    $("#close").focus();
+  }
+  let promptsP = null;
+  function loadPrompts() {
+    if (window.ZC_MP_PROMPTS) return Promise.resolve(window.ZC_MP_PROMPTS);
+    if (!promptsP) promptsP = new Promise((res) => { const s = document.createElement("script"); s.src = "data/mp-prompts.js"; s.onload = () => res(window.ZC_MP_PROMPTS || null); s.onerror = () => res(null); document.head.appendChild(s); });
+    return promptsP;
+  }
+  function closeSheet() { $("#overlay").innerHTML = ""; sheet = null; }
+  document.addEventListener("click", (e) => { if (e.target.id === "scrim" || e.target.id === "close") closeSheet(); });
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape" && sheet) closeSheet(); });
+
+  /* ---------------- controls ---------------- */
+  $("#types").addEventListener("click", (e) => { const b = e.target.closest("[data-type]"); if (!b) return; S.type = b.dataset.type; S.sub = ""; renderBar(); renderWall(true); });
+  $("#subs").addEventListener("click", (e) => { const b = e.target.closest("button"); if (!b) return;
+    if (b.dataset.sub != null) S.sub = S.sub === b.dataset.sub ? "" : b.dataset.sub;
+    if (b.dataset.src != null) S.src = S.src === b.dataset.src ? "" : b.dataset.src;
+    renderBar(); renderWall(true); });
+  let qt; $("#q").addEventListener("input", (e) => { clearTimeout(qt); qt = setTimeout(() => { S.q = e.target.value.trim(); renderBar(); renderWall(true); }, 160); });
+  $("#more").addEventListener("click", () => { S.shown += 60; renderWall(false); });
+  $("#wm").addEventListener("click", (e) => { S.wm = !S.wm; e.currentTarget.setAttribute("aria-pressed", S.wm); document.documentElement.classList.toggle("wm", S.wm); $("#count").textContent = `${current.length} 项${S.wm ? " · 白模" : ""}`; });
+  $("#pa").addEventListener("click", (e) => { S.pa = !S.pa; e.currentTarget.setAttribute("aria-pressed", S.pa); document.body.classList.toggle("playall", S.pa); live.forEach(syncPlay); });
+
+  renderBar(); renderWall(true);
+})();
+</script>
+</body>
+</html>
