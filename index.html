@@ -302,7 +302,7 @@ body:not(.playall) .card:not(.on) .frame * { animation-play-state: paused !impor
   const SOURCES = ["知川", "动画工作包", "Shotcraft", "Motion Prompt"];
   const S = { type: "全部", sub: "", src: "", q: "", shown: 60, wm: false, pa: false };
   function base() {
-    const words = S.q.toLowerCase().split(/\s+/).filter(Boolean);
+    const words = S.q.toLowerCase().split(/\s+/).map((w) => w.replace(/^#/, "")).filter(Boolean);
     return ITEMS.filter((it) => words.every((w) => (it.id + " " + it.t + " " + (it.en || "") + " " + it.sub + " " + (it.cat || "") + " " + it.d + " " + (it.m || "") + " " + (it.use || "") + " " + it.src).toLowerCase().includes(w)));
   }
   function list() { return base().filter((it) => (S.type === "全部" || it.type === S.type) && (!S.sub || it.sub === S.sub) && (!S.src || it.src === S.src)); }
